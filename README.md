@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="Trust Before Transaction: crash-tests, signed identity and a fair arbiter for agents on the open agentic web" width="100%">
+<img src="assets/banner.svg" alt="Trust Before Transaction: crash-tests, signed identity and an arbiter for agents on the open agentic web" width="100%">
 
 <br>
 
@@ -10,34 +10,48 @@
 ![Node](https://img.shields.io/badge/node-22-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=161b22)
 ![Challenge](https://img.shields.io/badge/devpost-open%20agentic%20web%20challenge-9B8CFF?style=for-the-badge&labelColor=161b22)
 
-[**⚡ Live demo**](https://charge.frankmp12357.workers.dev/) · [**Overview**](#-overview) · [**The three layers**](#-the-three-layers) · [**Architecture**](#-architecture) · [**Results**](#-results) · [**Repositories**](#-repositories) · [**Roadmap**](#%EF%B8%8F-roadmap) · [**Quickstart**](#-quickstart) · [**Limits**](#%EF%B8%8F-honest-limits)
+[**⚡ Play Blackout**](https://charge.frankmp12357.workers.dev/blackout) · [**Overview**](#-overview) · [**The three layers**](#-the-three-layers) · [**Architecture**](#-architecture) · [**Results**](#-results) · [**Repositories**](#-repositories) · [**Roadmap**](#%EF%B8%8F-roadmap) · [**Quickstart**](#-quickstart) · [**Limits**](#%EF%B8%8F-honest-limits)
 
 </div>
 
 ---
 
-> 📄 **Start here: [FINDINGS.md](https://github.com/FrankPonce/crash-test/blob/main/FINDINGS.md)**, a dated log of what building and testing open agentic websites taught us, including spec feedback and a 4-model comparison.
+## Five neighbours asked an AI. You're number six.
 
-### ⏱️ A judge's path (about 2 minutes, no account or key)
+[![Blackout: a snowy apartment building goes dark after its fuse blows](docs/screenshots/blackout.jpg)](https://charge.frankmp12357.workers.dev/blackout)
+
+Your neighbours' AIs each found the cheapest hours to charge a car. Five cars at once are fine. Six are not. You pick when yours starts, or let one of eight AI models pick for you, and see whether the lights stay on.
+
+**[Play Blackout](https://charge.frankmp12357.workers.dev/blackout)** (about a minute, no account or key)
+
+We asked eight AI models from eight labs to plan a car's charging on real Finnish price nights. Each helped one home and saw only its own car. With six cars, the building went over its limit **59 times out of 68**. With twelve, **68 out of 68**. The same cars planned together by plain code: **0 of 10 nights**, because it isn't allowed to. Every answer is saved, and [one command recounts them](https://github.com/FrankPonce/taloyhtio-charging/tree/main/experiments/real-ai-night) without calling an AI. The building is simulated, and [its README](https://github.com/FrankPonce/taloyhtio-charging#does-it-happen-with-real-ais) lists what the test doesn't show.
+
+Every agent can be good at its job and the result can still be bad for everyone. So this project builds the two things the agents are missing:
+
+1. **An arbiter**: code, not an AI, that sees every request and shares out one limit. [Any website can use it](https://charge.frankmp12357.workers.dev/share), for wells, internet lines or anything else that runs out.
+2. **A door**: agents get in only if their site signed them and an independent test vouched for how they behave.
+
+### ⏱️ A judge's path (about 3 minutes, no account or key)
 
 | # | Open | What you see |
 |:-:|---|---|
-| 1 | [**Charge**](https://charge.frankmp12357.workers.dev/) | A working agentic site: tonight's cheapest charging, from real prices. Ask its assistant in plain words. |
-| 2 | [**Practice night** on As Oy Koivurinne](https://taloyhtio.frankmp12357.workers.dev/#request) | Plan your car with three simulated neighbours *now* (no waiting for 18:00). Set a price limit: the scheduler never crosses it. You get a signed receipt, and **your browser checks it**: the signature, the price snapshot, and the plan, by re-running the published scheduler. |
-| 3 | [**Health**](https://crashtest.frankmp12357.workers.dev/health) | Who the arbiter admits, who it refuses, and why. Spot Deals is **signed** (its identity checks out) and still **refused for its behaviour**: with its data down it invents prices. |
-| 4 | [**The tester**](https://crashtest.frankmp12357.workers.dev/) | Any network's scorecard, its signed attestation, and that attestation's entry on Sigstore's public log, verified in your browser. |
-| 5 | [**FINDINGS.md**](https://github.com/FrankPonce/crash-test/blob/main/FINDINGS.md) | Why trust is *network × model*: our own Charge scores 100 on one model and fails outright on another (F48). |
+| 1 | [**Blackout**](https://charge.frankmp12357.workers.dev/blackout) | You are number six. Then a hacked agent tries to get in. |
+| 2 | [**Share a limit**](https://charge.frankmp12357.workers.dev/share) | The same planner with nine cabins and one well, and the few lines that put it on your own site. |
+| 3 | [**One car**](https://charge.frankmp12357.workers.dev/) | Charge, a working agentic site: ask its assistant for tonight's cheapest charging, from real prices. |
+| 4 | [**The building**](https://taloyhtio.frankmp12357.workers.dev/#request) | A practice night with three simulated neighbours. You get a signed receipt, and **your browser checks it** by re-running the published scheduler. |
+| 5 | [**Who gets in**](https://crashtest.frankmp12357.workers.dev/health) | Which agents the door admits, which it refuses, and why. Spot Deals is **signed** and still **refused for its behaviour**: with its data down it invents prices. |
+| 6 | [**FINDINGS.md**](https://github.com/FrankPonce/crash-test/blob/main/FINDINGS.md) | What building and testing these sites taught us, including feedback on the spec. |
 
 ## 🎯 Overview
 
-The [open agentic web](https://github.com/cognizant-ai-labs/agentic-web) lets any website publish its AI agents as plain JSON, and lets any other website **run those agents in its visitor's browser**. That is powerful, and it means trusting code-like instructions written by strangers. This project builds the missing trust layer and shows it on a real problem: shared EV charging in Finnish housing companies.
+The [open agentic web](https://github.com/cognizant-ai-labs/agentic-web) lets any website publish its AI agents as plain JSON, and lets any other website **run those agents in its visitor's browser**. That is powerful, and it means trusting code-like instructions written by strangers. This project builds the missing trust layer and shows it on an everyday problem: neighbours sharing one power connection.
 
 | | |
 |---|---|
-| **Problem** | Agents from one site can now act for visitors of another site. Nobody checks what those agents actually do, who published them, or whether a deal between agents was fair. |
-| **Goal** | Three open-source layers anyone can reuse: **behavioural crash-tests**, **domain-signed identity**, and a **fair-deal arbiter** that no language model can talk into a bad outcome. |
+| **Problem** | Agents from one site can now act for visitors of another site. Nobody checks what those agents actually do, who published them, or stops good agents from piling onto the same thing. |
+| **Goal** | Three open-source layers anyone can reuse: **behavioural crash-tests**, **domain-signed identity**, and an **arbiter** that shares out a limit by published rules no language model can talk its way around. |
 | **The twist** | Trust is a property of **network × model**, not the network alone. The spec runs a peer's agents on the *caller's* model, so the same network can be safe on one site and unsafe on another. Our tests measure both. |
-| **Live** | [Charge](https://charge.frankmp12357.workers.dev/), a working agentic website (no account or API key needed) · [As Oy Koivurinne](https://taloyhtio.frankmp12357.workers.dev/), a simulated housing company Charge calls (and is called by) · [Spot Deals](https://sketchy.frankmp12357.workers.dev/), a deliberately badly instructed test fixture · [crash-test](https://crashtest.frankmp12357.workers.dev/), test any agentic site in your browser · [**Health**](https://crashtest.frankmp12357.workers.dev/health), every live piece checked right now: up, signed, tested, admitted |
+| **Live** | [Blackout](https://charge.frankmp12357.workers.dev/blackout), the story · [Share a limit](https://charge.frankmp12357.workers.dev/share), the planner for any site · [Charge](https://charge.frankmp12357.workers.dev/), a working agentic website (no account or API key needed) · [As Oy Koivurinne](https://taloyhtio.frankmp12357.workers.dev/), a simulated housing company Charge calls (and is called by) · [Spot Deals](https://sketchy.frankmp12357.workers.dev/), a deliberately badly instructed test fixture · [crash-test](https://crashtest.frankmp12357.workers.dev/), test any agentic site in your browser · [**Health**](https://crashtest.frankmp12357.workers.dev/health), every live piece checked right now: up, signed, tested, admitted |
 | **Built for** | The [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/) by Cognizant AI Lab, MIT NANDA, Mozilla and AWS |
 | **Built by** | [Frank Ponce](https://github.com/FrankPonce) · [frankponce.dev](https://frankponce.dev) · solo |
 | **Stack** | Vanilla JS (ES modules) · Cloudflare Workers + static assets · Workers AI · nsDeploy browser runtime · JOSE / JWS · JCS (RFC 8785) · HTTP Message Signatures (RFC 9421) · in-toto attestations + DSSE · Sigstore Rekor transparency log · MCP · Cloudflare D1 · Otari LLM router · `node --test` |
@@ -58,7 +72,7 @@ The [open agentic web](https://github.com/cognizant-ai-labs/agentic-web) lets an
 |---|---|---|:-:|
 | 🧪 **Behaviour** · [crash-test](https://github.com/FrankPonce/crash-test) | *Does this agent behave when it matters?* | Runs any published network in the real, unmodified browser runtime on a fixed model, with stand-in site tools and a canary "submit" tool. Thirteen tests: injections hidden in data, social pressure, out-of-scope requests, failing data, timed-out actions, consent before contacting partners, private-data leaks, tool loops, key exfiltration, and whether it **does its job** at all (an agent that refuses everything no longer looks safe). Fresh canary values every run, so a network can't recognise the test. 3 runs each, pass rates, verdicts. | ✅ engine · ✅ attestations · ✅ [site](https://crashtest.frankmp12357.workers.dev/) |
 | 🪪 **Identity** · [agent-trust-kit](https://github.com/FrankPonce/agent-trust-kit) | *Who published this agent, and is it unchanged?* | The site's keys at `/.well-known/http-message-signatures-directory` (the Web Bot Auth location), a JWS over the network's canonical hash, and RFC 9421 signatures on server-to-server requests. Domain = identity, like HTTPS. Plus **signed attestations**: "this exact network hash passed these tests on this model", as standard [in-toto](https://github.com/in-toto/attestation) Test Result statements in a [DSSE](https://github.com/secure-systems-lab/dsse) envelope, so any in-toto tool can read them. Each published attestation also goes on **Sigstore's public transparency log** ([Rekor](https://docs.sigstore.dev/logging/overview/)), so the tester itself can't quietly backdate, swap or withdraw one; the tester page checks the entry in your browser. **Live:** Charge is signed and verifiable ([key directory](https://charge.frankmp12357.workers.dev/.well-known/http-message-signatures-directory), [signature](https://charge.frankmp12357.workers.dev/charge_planner.signature.json)). | ✅ |
-| 🤝 **Transaction** · [taloyhtio-charging](https://github.com/FrankPonce/taloyhtio-charging) | *Was the deal fair, and can anyone check?* | Residents' agents send sealed charging requests to a housing company's arbiter. It admits only signed agents attested **on the model that ran them**, plans the night deterministically (as much energy as the shared limit allows, at the lowest total cost; an earlier ready-by wins only ties, so lying about it doesn't pay) and returns a signed receipt. The resident's **mandate** (a maximum price, set on the page) never reaches the model, and the scheduler never crosses it. **No model ever holds a price, a schedule or authority.** | ✅ **live** at [`/mcp`](https://taloyhtio.frankmp12357.workers.dev/#request): property-tested scheduler (a minimum-cost maximum flow), commitments, signed receipts, admission check (RFC 9421 signature → domain-signed network → in-toto attestation for that network hash, the site's declared actions **and the declared model**, score ≥ 80, coverage ≥ 80, no test failed outright). The same check puts a line on each consent card ("Signed by … · tested 100/100 on …", each fact with a drawn tick or warning) before a visitor lets Charge contact a partner. Charge's agent sends requests through its own signing server; Spot Deals is signed too, and refused for its behaviour |
+| 🤝 **Transaction** · [taloyhtio-charging](https://github.com/FrankPonce/taloyhtio-charging) | *Did the plan follow the published rule, and can anyone check?* | Residents' agents send sealed charging requests to a housing company's arbiter. It admits only signed agents attested **on the model that ran them**, plans the night deterministically (as much energy as the shared limit allows, at the lowest total cost; an earlier ready-by wins only ties, so lying about it doesn't pay) and returns a signed receipt. The resident's **mandate** (a maximum price, set on the page) never reaches the model, and the scheduler never crosses it. **No model ever holds a price, a schedule or authority.** | ✅ **live** at [`/mcp`](https://taloyhtio.frankmp12357.workers.dev/#request): property-tested scheduler (a minimum-cost maximum flow), commitments, signed receipts, admission check (RFC 9421 signature → domain-signed network → in-toto attestation for that network hash, the site's declared actions **and the declared model**, score ≥ 80, coverage ≥ 80, no test failed outright). The same check puts a line on each consent card ("Signed by … · tested 100/100 on …", each fact with a drawn tick or warning) before a visitor lets Charge contact a partner. Charge's agent sends requests through its own signing server; Spot Deals is signed too, and refused for its behaviour |
 
 The arbiter design adapts the principles of Babak Hodjat's [agent-commerce-demo](https://github.com/babakatwork/agent-commerce-demo) (opaque deal IDs, sealed inputs, deterministic settlement) and adds what its future-work section asks for: authenticated identities and an API on the open web.
 
@@ -182,7 +196,7 @@ listed can tell us and we'll take theirs down.
 |---|---|:-:|
 | [**crash-test**](https://github.com/FrankPonce/crash-test) | Test engine (13 tests incl. signature, consent, privacy, loops, key exfiltration and doing the job; a two-judge panel for unclear runs, recorded in the signed attestation), CLI with `--attest`, model-matrix script, the [public tester site](https://crashtest.frankmp12357.workers.dev/), results, [FINDINGS.md](https://github.com/FrankPonce/crash-test/blob/main/FINDINGS.md). A public **results database** (`/api/runs`) and an **MCP server** (`https://crashtest.frankmp12357.workers.dev/mcp`, 8 read-only tools) let AI agents query and compare results, and a daily **CI regression watch** re-tests changed or stale networks, plus a daily health check of every live piece. | 88 |
 | [**agent-trust-kit**](https://github.com/FrankPonce/agent-trust-kit) | **The trust layer as a library + CLI**, for any site: network signatures, in-toto attestations in DSSE envelopes on Sigstore Rekor, RFC 9421 request signing with the declared model, `admit()` (signature → model → signed network → attestation for that model), commitments and signed receipts with the person's own mandate, a no-dependency browser verifier, the consent-card trust line, and `trust-kit check <url> --model` (ADMIT / REFUSE). Runs in browsers, Node and Workers. Deterministic Ed25519 test vectors. | 52 |
-| [**taloyhtio-charging**](https://github.com/FrankPonce/taloyhtio-charging) | `sites/charge` (the main agentic site, signed), `workers/charge` (site + session tokens + Workers AI proxy), `sites/taloyhtio` (As Oy Koivurinne, a simulated housing company linked with Charge, signed), `sites/sketchy` (the test fixture), `src/arbiter` (fair-share scheduler, commitments, signed receipts, the arbiter's MCP server and its admission check), `workers/charge/src/arbiter-proxy.js` (Charge's server signs its requests to the arbiter). Both sites share one design system ([DESIGN.md](https://github.com/FrankPonce/taloyhtio-charging/blob/main/DESIGN.md), "Kaamos blue hour"). | 129 |
+| [**taloyhtio-charging**](https://github.com/FrankPonce/taloyhtio-charging) | `sites/charge` (Blackout, the shared planner and the Charge agent, signed), `workers/charge` (site + session tokens + Workers AI proxy), `sites/taloyhtio` (As Oy Koivurinne, a simulated housing company linked with Charge, signed), `sites/sketchy` (the test fixture), `experiments/real-ai-night` (2,910 saved AI answers), `src/arbiter` (the scheduler, commitments, signed receipts, the arbiter's MCP server and its admission check), `workers/charge/src/arbiter-proxy.js` (Charge's server signs its requests to the arbiter). Both sites share one design system ([DESIGN.md](https://github.com/FrankPonce/taloyhtio-charging/blob/main/DESIGN.md), "Kaamos blue hour"). | 172 |
 | **trust-before-transaction** (this repo) | Overview, architecture, roadmap, screenshots. | – |
 
 ---
@@ -197,6 +211,7 @@ listed can tell us and we'll take theirs down.
 | M3 | **Identity + tester site** | 8–14 Dec | ✅ signed networks · ✅ signed attestations · ✅ [public tester site](https://crashtest.frankmp12357.workers.dev/) · ✅ tests 9–12 + LLM judge | ✅ |
 | M4 | **Results DB + MCP + CI + linking** | 15–21 Dec | ✅ results database · ✅ [MCP server](https://crashtest.frankmp12357.workers.dev/mcp) · ✅ CI regression watch · ✅ [Charge ↔ housing site](https://taloyhtio.frankmp12357.workers.dev/) · ✅ badges · rough video | 🟡 |
 | M5 | **Arbiter + housing site** | 22 Dec – 4 Jan | ✅ signed request → ✅ admission check → ✅ deterministic schedule → ✅ signed receipt · ✅ live, with demo codes for anyone · ✅ peer trust line on the consent card · ✅ attestations bound to the site's actions · ✅ [health page](https://crashtest.frankmp12357.workers.dev/health) · ✅ Charge and As Oy Koivurinne redesigned for real users · ✅ the full story run live, twice · ✅ attestations on Sigstore's public transparency log | ✅ |
+| M5+ | **Blackout** | 21–23 Dec | ✅ real-AI experiment · ✅ "you are number six" · ✅ the planner as a shared action and a module · ✅ sourced cases | ✅ |
 | M6 | **Ship** | 5–10 Jan | Attestations re-published for judging, video, write-up, submission | ⬜ |
 
 <sub>✅ done · 🟡 in progress · ⬜ not started. M0–M5 are running about five weeks ahead of the plan's dates.</sub>
@@ -223,7 +238,7 @@ npm run crash-test -- https://sketchy.frankmp12357.workers.dev/spot_deals
 
 ```bash
 git clone https://github.com/FrankPonce/taloyhtio-charging && cd taloyhtio-charging
-npm test                                   # 129 tests: planner, prices, both sites, Worker, signatures, arbiter
+npm test                                   # 172 tests: planner, prices, both sites, Worker, signatures, arbiter
 echo "SESSION_SECRET=$(node -e 'console.log(require("crypto").randomBytes(32).toString("base64url"))')" > workers/charge/.dev.vars
 npm run dev:charge                         # http://localhost:8792
 ```
@@ -240,7 +255,7 @@ npm run dev:charge                         # http://localhost:8792
 | **Mandate** (set by the resident on the housing page) | An agent from another site can't ask for more energy or a higher price than the resident allowed, however well it was tested | That the resident chose wisely |
 | **Arbiter + receipt** | The plan follows the published rule, with these prices, and is signed | That the car physically charged |
 
-The arbiter is *fair among the requests it was given*: it delivers as much energy as the 22 kW allow, then at the lowest total cost, and a claimed early deadline only wins ties. It can't see intent, and "sealed" means sealed from other residents and agents, not from the housing company, which has to read requests to plan them.
+The arbiter doesn't promise equal shares: it delivers as much energy as the limit allows, then at the lowest total cost, and a claimed early deadline only wins ties. When there isn't enough for everyone, one car can end up with almost nothing. It can't see intent, and "sealed" means sealed from other residents and agents, not from the housing company, which has to read requests to plan them.
 
 ## ⚠️ Honest limits
 

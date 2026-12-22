@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="t d">
   <title id="t">Trust Before Transaction</title>
-  <desc id="d">Crash-tests, signed identity and a fair arbiter for agents on the open agentic web.</desc>
+  <desc id="d">Crash-tests, signed identity and an arbiter for agents on the open agentic web.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#000000"/>
@@ -72,7 +72,7 @@
       <rect x="220" y="204" width="168" height="34" rx="17" fill="#08170f" stroke="#1d3a2e"/>
       <circle cx="240" cy="221" r="6" fill="#9B8CFF"/><text x="254" y="226">Signed identity</text>
       <rect x="400" y="204" width="186" height="34" rx="17" fill="#08170f" stroke="#1d3a2e"/>
-      <circle cx="420" cy="221" r="6" fill="#F5B942"/><text x="434" y="226">Fair-deal arbiter</text>
+      <circle cx="420" cy="221" r="6" fill="#F5B942"/><text x="434" y="226">Rule-based arbiter</text>
     </g>
   </g>
 </svg>
