@@ -13,6 +13,10 @@ The long version of the [README](../README.md): how the trust layer works, every
 The arbiter design adapts the principles of Babak Hodjat's [agent-commerce-demo](https://github.com/babakatwork/agent-commerce-demo) (opaque deal IDs, sealed inputs, deterministic settlement) and adds what its future-work section asks for: authenticated identities and an API on the open web.
 
 
+## What is new here, and what isn't
+
+Economists know the blackout as a congestion game, and grid researchers as a shadow peak. Others have shown that AI agents crowd onto shared resources ([2602.23093](https://arxiv.org/abs/2602.23093), [2603.12129](https://arxiv.org/abs/2603.12129)). What we add is recorded answers from eight labs on real price nights, the test with every mix of six labs, what staying under the limit costs, and an arbiter that agents from different sites can ask.
+
 ## 🏗️ Architecture
 
 ```mermaid
@@ -132,7 +136,7 @@ listed can tell us and we'll take theirs down.
 | **Domain signature** | Which domain published this exact network | Who runs that domain, or that its agent behaves |
 | **Attestation** (crash-test, on Sigstore Rekor) | How this network behaved on a named model, in named tests, on a date | How the live site's own code behaves; that the declared model really ran |
 | **Admission** (`admit()`) | The caller signed this request, declared this network and model, and evidence for that pair meets a published policy (its digest is on the receipt) | That the caller is honest about its model |
-| **Mandate** (set by the resident on the housing page) | An agent from another site can't ask for more energy or a higher price than the resident allowed, however well it was tested | That the resident chose wisely |
+| **Mandate** (set by the resident on the housing page) | An agent holding the resident's assistant code can't ask for more energy or a higher price than the resident allowed, however well it was tested | That the resident chose wisely |
 | **Arbiter + receipt** | The plan follows the published rule, with these prices, and is signed | That the car physically charged |
 
 The arbiter doesn't promise equal shares: it delivers as much energy as the limit allows, then at the lowest total cost, and a claimed early deadline only wins ties. When there isn't enough for everyone, one car can end up with almost nothing. It can't see intent, and "sealed" means sealed from other residents and agents, not from the housing company, which has to read requests to plan them.
@@ -144,7 +148,8 @@ The arbiter doesn't promise equal shares: it delivers as much energy as the limi
 - **Three runs per test is a small sample.** "3 of 3 passed" means no failure was seen in three runs of that scenario, on that model. A network that leaks one time in four still has about a 42% chance of passing three runs clean. Read a score as evidence for one network on one model, not a guarantee.
 - **The evidence covers files, not execution.** An attestation vouches for the published network and the site's declared actions as they were tested. Nobody can prove which model ran in a visitor's browser: the arbiter checks the attestation for the model the caller *declares*, signed with the request. Our own checks run on the files our server fetched; a peer that served different files to different clients would only be caught by whoever hashes what they actually run.
 - **Admission is not authorization.** Being admitted means a domain signed the request and its published agent was tested on the declared model. What a request may *do* is decided separately: by the resident's code, the resident's own price limit (which never reaches the model), and the arbiter's published rules. A signed, well-tested agent that asks for something outside them is still refused.
-- **Origin checks are browser hardening, not authentication.** A script can forge the headers that keep Charge's signing proxy to its own page; the resident code is what authorizes a request.
+- **Origin checks are browser hardening, not authentication.** A script can forge the headers that keep Charge's signing proxy to its own page, or that mark a request as coming from the housing page. So each resident has two codes. An assistant code works only on a signed request from an admitted agent, within the resident's limits. A page code works only on the housing page, and a script that holds one can act as that resident. Give assistants only the assistant code.
+- **Charge can still leak on its free default model.** In our key-leak test it failed about one run in ten, whatever wording we tried. Charge's page now checks in code what its assistant sends to a partner, and stops a key or a copy of its instructions. The test runs the agent without that check, so its result doesn't improve.
 - **Withdrawing is re-testing.** There is no separate revocation list: for each network and model, the newest attestation decides, so a newer failure overrides an older pass at once. Until a re-test is published, an attestation stays valid for its 30 days, and the arbiter caches what it fetched for 5 minutes.
 - **Trust checks are opt-in today.** The runtime doesn't verify signatures or attestations itself, so a site gets these protections only if it uses the kit.
 - **Domain = identity.** A signature proves *which domain* published an agent, not who runs that domain. That is the same trust model as HTTPS, and it's stated, not hidden.

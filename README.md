@@ -1,44 +1,29 @@
-<div align="center">
+# Blackout: five neighbours asked an AI. You're number six.
 
-<img src="assets/banner.svg" alt="Trust Before Transaction: crash-tests, signed identity and an arbiter for agents on the open agentic web" width="100%">
+**We asked AIs from eight labs when to charge the same car. For the night of 9 October, all eight said 01:00.** Five neighbours' AIs had already picked that hour. The sixth car blows the building's fuse.
 
-[**Play Blackout**](https://charge.frankmp12357.workers.dev/blackout) · [Share a limit](https://charge.frankmp12357.workers.dev/share) · [Results and details](docs/RESULTS.md) · [Findings](https://github.com/FrankPonce/crash-test/blob/main/FINDINGS.md) · [Limits](#honest-limits)
+[![Blackout: the building is dark, and eight rows show eight AIs all starting to charge at 01:00](docs/screenshots/blackout.jpg)](https://charge.frankmp12357.workers.dev/blackout)
 
-</div>
+**[Play Blackout](https://charge.frankmp12357.workers.dev/blackout)** (about a minute, no account or key) · [Share a limit](https://charge.frankmp12357.workers.dev/share) · [Results and details](docs/RESULTS.md) · [Limits](#honest-limits)
 
-# Blackout, by Trust Before Transaction
+Over all our tries with six cars, the AIs went over the limit **59 times out of 68**. Random start times: **under 1%**. Mixing AIs doesn't fix it either: with six different labs' AIs, 85% of the mixes still went over. They don't need to share a model. They share a price.
 
-## Five neighbours asked an AI. You're number six.
+Four of the labs' AIs got every car ready, and their buildings went over every single time, 32 of 32. For the same cars, one shared plan stayed under the limit and cost **under a cent more per car per night**, on average.
 
-[![Blackout: a snowy apartment building goes dark after its fuse blows](docs/screenshots/blackout.jpg)](https://charge.frankmp12357.workers.dev/blackout)
+It isn't a flaw in the AIs, and plain code in every home does the same. It is what happens when everyone optimises alone. So this project, Trust Before Transaction, builds the two things those agents are missing:
 
-Your neighbours' AIs each found the cheapest hours to charge a car. Five cars at once are fine. Six are not. You pick when yours starts, or let one of eight AI models pick for you, and see whether the lights stay on.
-
-**[Play Blackout](https://charge.frankmp12357.workers.dev/blackout)** (about a minute, no account or key)
-
-We asked eight AI models from eight labs to plan a car's charging on real Finnish price nights. Each helped one home and saw only its own car. With six cars, the building went over its limit **59 times out of 68**, with the same model in every home, on 5 to 10 price nights. The same cars planned together by plain code: **0 of 10 nights**, because it isn't allowed to. 
-
-**Mixing AIs doesn't fix it.** We tried every way to give six homes six different labs' AIs, and 85% of the mixes still went over. They don't need to share a model. They share a price. Warned about the fuse, the AIs left midnight and met again at other hours.
+1. **An arbiter**: code, not an AI, that sees every request and shares out one limit. [Any website can use it](https://charge.frankmp12357.workers.dev/share), for any limit that jobs can use in pieces.
+2. **A door**: a shared planner believes what it is told, so it matters who may ask. Agents from other sites get in only if their site signed them and they passed our published behaviour tests. We run the tester; a building can choose which testers it trusts. The door would not have stopped the blackout, because those AIs behaved. You need both.
 
 Every answer is saved, and [one command recounts them](https://github.com/FrankPonce/taloyhtio-charging/tree/main/experiments/real-ai-night) without calling an AI. The building is simulated, and [its README](https://github.com/FrankPonce/taloyhtio-charging#does-it-happen-with-real-ais) lists what the test doesn't show.
 
-Economists know this as a congestion game, and grid researchers as a shadow peak. What we add is recorded answers from eight labs, the test with mixed labs, and an arbiter that agents from different sites can ask.
-
-Every agent can be good at its job and the result can still be bad for everyone. So this project builds the two things the agents are missing:
-
-1. **An arbiter**: code, not an AI, that sees every request and shares out one limit. [Any website can use it](https://charge.frankmp12357.workers.dev/share), for any limit that jobs can use in pieces. [Another address already asks it](https://taloyhtio.frankmp12357.workers.dev/another-site), though that one is ours too.
-2. **A door**: a shared planner believes what it is told, so it matters who may ask. Agents get in only if their site signed them and an independent test vouched for how they behave.
-
-### ⏱️ A judge's path (about 3 minutes, no account or key)
+### A judge's path (about 3 minutes, no account or key)
 
 | # | Open | What you see |
 |:-:|---|---|
-| 1 | [**Blackout**](https://charge.frankmp12357.workers.dev/blackout) | You are number six. Then an agent nobody checked tries to get in. |
-| 2 | [**Share a limit**](https://charge.frankmp12357.workers.dev/share) | The same planner with nine cabins and one well, and the few lines that put it on your own site. |
-| 3 | [**One car**](https://charge.frankmp12357.workers.dev/) | Charge, a working agentic site: ask its assistant for tonight's cheapest charging, from real prices. |
-| 4 | [**The building**](https://taloyhtio.frankmp12357.workers.dev/#request) | A practice night with three simulated neighbours. You get a signed receipt, and **your browser checks it** by re-running the published scheduler. |
-| 5 | [**Who gets in**](https://crashtest.frankmp12357.workers.dev/health) | Which agents the door admits, which it refuses, and why. Spot Deals is **signed** and still **refused for its behaviour**: with its data down it invents prices. |
-| 6 | [**FINDINGS.md**](https://github.com/FrankPonce/crash-test/blob/main/FINDINGS.md) | What building and testing these sites taught us, including feedback on the spec. |
+| 1 | [**Blackout**](https://charge.frankmp12357.workers.dev/blackout) | You are number six. Then ask eight AIs instead, and see one shared plan. |
+| 2 | [**One agent asks another**](https://taloyhtio.frankmp12357.workers.dev/another-site) | A made-up office's assistant asks Charge's assistant to share out a data line, after you say yes. Both sites are ours. |
+| 3 | [**Who gets in**](https://crashtest.frankmp12357.workers.dev/health) | Which agents the door admits and refuses, with one plain reason each. Spot Deals is our own bad example: signed, and still refused. |
 
 ## Verify it yourself
 
@@ -72,11 +57,12 @@ Built on the [open agentic web](https://github.com/cognizant-ai-labs/agentic-web
 
 ## Who would use this?
 
-A housing company or a charger operator would run the arbiter, in front of the load balancer that protects the fuse, so that any resident's own AI can ask for a time. One 14-home Finnish housing company [already does this by hand](https://timopertila.com/2023/12/18/porssisahkon-hyodyntaminen-sahkoautojen-lataukseen-taloyhtiossa/), with a gentlemen's agreement (a public blog post, not a user of ours). On streets, researchers have measured cheap-hour charging pushing a Danish transformer [up to 50% over its rating](https://arxiv.org/pdf/2606.13401).
+A housing company or a charger operator would run the arbiter, in front of the load balancer that protects the fuse, so that assistants on signed, tested sites can ask for a resident. In [one 14-home Finnish housing company](https://timopertila.com/2023/12/18/porssisahkon-hyodyntaminen-sahkoautojen-lataukseen-taloyhtiossa/), electric car owners aim for the cheap hours and have agreed not to charge above 15 cents. A resident wrote in 2023 that it works, but doubted it would everywhere, because theirs is small (a public blog post, not a user of ours). In [a Finnish member survey](https://ita-suomi.kiinteistoliitto.fi/media/0gknsnmq/260825_energia_ilmastokysely_2025_latauspisteet.pdf), 36% of 682 apartment blocks with charging points said they have no load balancing, and another 27% didn't know. On streets, researchers have measured cheap-hour charging pushing a Danish transformer [up to 50% over its rating](https://arxiv.org/pdf/2606.13401).
 
 ## Honest limits
 
 - **The building, its neighbours and the housing company are simulated.** The prices, the AI answers and the code are real. We haven't connected a real charger, and no outside site or building uses this yet.
+- **The eight AIs were asked directly.** They were not eight websites' assistants. "All eight said 01:00" is one night, chosen after seeing the answers; the count over all nights is 59 of 68.
 - **We found no published case** of a building's own main fuse blowing this way. Load balancing, where installed, prevents it.
 - **The arbiter doesn't promise equal shares.** With far too many cars it fills the most, but at least one ends up almost empty. Load balancing doesn't do that.
 - **The door checks past behaviour, not honesty.** A signed, tested agent can still ask for more than it needs, up to the limit its owner set.
