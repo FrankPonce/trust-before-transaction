@@ -8,11 +8,11 @@
 
 Over all our tries with six cars, the AIs went over the limit **59 times out of 68**. Random start times: **under 1%**. Mixing AIs doesn't fix it either: with six different labs' AIs, 85% of the mixes still went over. They don't need to share a model. They share a price.
 
-Four of the labs' AIs got every car ready, and their buildings went over every single time, 32 of 32. For the same cars, one shared plan stayed under the limit and cost **under a cent more per car per night**, on average.
+Four of the labs' AIs got every car ready, and their buildings went over every single time, 32 of 32. One shared plan stays under the limit and costs **under a cent more per car per night** than giving each car its own cheapest quarter-hours, averaged over ten nights. Both sides of that comparison are our own code.
 
 It isn't a flaw in the AIs, and plain code in every home does the same. It is what happens when everyone optimises alone. So this project, Trust Before Transaction, builds the two things those agents are missing:
 
-1. **An arbiter**: code, not an AI, that sees every request and shares out one limit. [Any website can use it](https://charge.frankmp12357.workers.dev/share), for any limit that jobs can use in pieces.
+1. **An arbiter**: code, not an AI, that sees every request and shares out one limit. [Any website can use its planner](https://charge.frankmp12357.workers.dev/share), for any limit that jobs can use in pieces. The receipts and the private price limit below belong to the housing version.
 2. **A door**: a shared planner believes what it is told, so it matters who may ask. Agents from other sites get in only if their site signed them and they passed our published behaviour tests. We run the tester; a building can choose which testers it trusts. The door would not have stopped the blackout, because those AIs behaved. You need both.
 
 Every answer is saved, and [one command recounts them](https://github.com/FrankPonce/taloyhtio-charging/tree/main/experiments/real-ai-night) without calling an AI. The building is simulated, and [its README](https://github.com/FrankPonce/taloyhtio-charging#does-it-happen-with-real-ais) lists what the test doesn't show.
@@ -49,7 +49,7 @@ flowchart LR
 
 | Part | What it does | Code |
 |---|---|---|
-| **Arbiter** | Gives out as much as the limit allows, then at the lowest total cost. The price limit you set never reaches an AI. Everyone gets a signed receipt that their browser can check. | [taloyhtio-charging](https://github.com/FrankPonce/taloyhtio-charging) |
+| **Arbiter** (the housing company's) | Gives out as much as the limit allows, then at the lowest total cost. The price limit you set never reaches an AI. Everyone gets a signed receipt that their browser can check. | [taloyhtio-charging](https://github.com/FrankPonce/taloyhtio-charging) |
 | **Identity** | A site signs its own agent, so a changed or copied agent is noticed. Test results are signed too, and listed on a public log. | [agent-trust-kit](https://github.com/FrankPonce/agent-trust-kit) |
 | **Behaviour** | Thirteen tests in the real runtime: hidden instructions, leaked keys, invented prices, bookings it can't make, and whether it does its job at all. A result counts for one agent on one AI model. | [crash-test](https://github.com/FrankPonce/crash-test) |
 
